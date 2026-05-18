@@ -200,6 +200,17 @@ export default function GameArena({ onEnd }: Props) {
           </div>
         </div>
 
+        {/* Feedback message */}
+        <div className="h-8 flex items-center justify-center">
+          {feedback && (
+            <p className={`text-base font-bold tracking-wide ${feedback.ok ? 'text-emerald-300' : 'text-red-300'}`}>
+              {feedback.ok
+                ? 'Correct!'
+                : `Wrong. The answer was: ${currentQ.word} (${currentQ.japanese})`}
+            </p>
+          )}
+        </div>
+
         {/* Bubble grid */}
         <div className="grid grid-cols-2 gap-4 w-full max-w-xs">
           {options.map((word, i) => {
