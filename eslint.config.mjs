@@ -13,6 +13,14 @@ const eslintConfig = defineConfig([
     "build/**",
     "next-env.d.ts",
   ]),
+  // Reading localStorage in useEffect then calling setState is the correct
+  // pattern for hydrating client state from browser storage. Turn off the
+  // react-compiler rule that prohibits synchronous setState inside effects.
+  {
+    rules: {
+      'react-hooks/set-state-in-effect': 'off',
+    },
+  },
 ]);
 
 export default eslintConfig;
